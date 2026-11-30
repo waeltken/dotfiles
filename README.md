@@ -166,6 +166,18 @@ yasb
 
 Configure your preferred Windows startup mechanism manually; this repository does not create a startup task or service.
 
+### Topgrade and WinGet elevation
+
+`topgrade.toml` sets `winget_use_sudo = true`, so Topgrade elevates `winget upgrade --all` once per run instead of raising a UAC prompt for every installer. Topgrade rejects Windows Sudo while it is disabled or in "In a new window" mode and then skips the WinGet step, so switch Sudo to inline mode once:
+
+```powershell
+sudo sudo config --enable normal
+```
+
+If Sudo is still disabled, enable it first under **Settings → System → For developers**. Expect one UAC prompt per Topgrade run, because Windows Sudo does not cache credentials; start Topgrade from an elevated terminal to avoid it entirely.
+
+Inline is the least restrictive Sudo mode: an unelevated process in the same console can drive the elevated one. `sudo config --enable disableInput` is stricter and Topgrade accepts it, but an installer that asks for input then hangs. Some packages fail to upgrade elevated; if the WinGet step breaks, remove `winget_use_sudo`.
+
 ### Windows targets
 
 | Source | Native target |

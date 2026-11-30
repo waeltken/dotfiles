@@ -188,6 +188,11 @@ no_retry = true
 # Enable WinGet upgrade
 # enable_winget = true
 
+# Elevate `winget upgrade --all` once instead of one UAC prompt per installer.
+# Needs gsudo, or Windows Sudo in inline mode (`sudo config --enable normal`);
+# "In a new window" mode makes Topgrade skip the step.
+winget_use_sudo = true
+
 
 [npm]
 # Use sudo if the NPM directory isn't owned by the current user
