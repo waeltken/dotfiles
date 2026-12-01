@@ -50,6 +50,7 @@ brew "httpie"
 brew "hugo"
 brew "jq"
 brew "k2tf"
+brew "k3d"
 brew "k9s"
 brew "kind"
 brew "kubernetes-cli", link: false

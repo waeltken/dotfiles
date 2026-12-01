@@ -15,4 +15,6 @@ windows_reg_files/
 {{ if eq .chezmoi.os "windows" }}
 run_after_update_fisher.sh
 .local/bin/wsl-ssh-agent
+.local/bin/k8s-up
+.local/bin/k8s-down
 {{ end }}

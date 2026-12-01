@@ -1,0 +1,36 @@
+#!/bin/sh
+# Start the Docker daemon and the local k3d cluster, creating it on first use.
+set -eu
+
+cluster="${K8S_CLUSTER:-dev}"
+
+for tool in docker k3d; do
+    if ! command -v "$tool" >/dev/null 2>&1; then
+        echo "k8s-up: $tool is not installed" >&2
+        exit 1
+    fi
+done
+
+if ! docker info >/dev/null 2>&1; then
+    # SysV init script: works in WSL without systemd.
+    sudo service docker start
+    tries=0
+    until docker info >/dev/null 2>&1; do
+        tries=$((tries + 1))
+        if [ "$tries" -ge 30 ]; then
+            echo "k8s-up: Docker daemon did not come up" >&2
+            exit 1
+        fi
+        sleep 1
+    done
+fi
+
+if k3d cluster list "$cluster" >/dev/null 2>&1; then
+    k3d cluster start "$cluster"
+else
+    k3d cluster create "$cluster"
+fi
+
+# Point kubectl at the local cluster, not at whatever context was active before.
+k3d kubeconfig merge "$cluster" --kubeconfig-merge-default --kubeconfig-switch-context >/dev/null
+echo "k8s-up: kubectl context is k3d-$cluster"

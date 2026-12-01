@@ -261,6 +261,17 @@ Do not guess a `/mnt/c/Users/...` path. Resolve the actual Windows profile, then
 
 </details>
 
+### Local Kubernetes in WSL
+
+WSL runs Docker Engine (`docker.io`) and a k3d cluster on demand, without Docker Desktop or systemd:
+
+```sh
+k8s-up     # start the Docker daemon, then create or start the k3d cluster "dev"
+k8s-down   # stop the cluster, then the daemon unless other containers are running
+```
+
+`k8s-up` switches the kubectl context to `k3d-dev`. Set `K8S_CLUSTER` to use another cluster name. Both scripts call `sudo service docker …`, so expect a password prompt. VS Code Dev Containers use the same daemon; start it before reopening a folder in a container.
+
 ---
 
 ## First run

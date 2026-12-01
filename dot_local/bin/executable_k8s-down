@@ -1,0 +1,21 @@
+#!/bin/sh
+# Stop the local k3d cluster, then the Docker daemon if nothing else uses it.
+set -eu
+
+cluster="${K8S_CLUSTER:-dev}"
+
+if ! docker info >/dev/null 2>&1; then
+    echo "k8s-down: Docker daemon is not running"
+    exit 0
+fi
+
+if k3d cluster list "$cluster" >/dev/null 2>&1; then
+    k3d cluster stop "$cluster"
+fi
+
+if [ -n "$(docker ps -q)" ]; then
+    echo "k8s-down: other containers are still running, leaving the Docker daemon up"
+    exit 0
+fi
+
+sudo service docker stop
