@@ -1,0 +1,16 @@
+# Shared values come from .chezmoidata/terminal.toml (also used by WezTerm).
+font-family = {{ .terminal.font_family | quote }}
+font-size = {{ .terminal.font_size }}
+theme = {{ .terminal.theme }}
+window-width = {{ .terminal.cols }}
+window-height = {{ .terminal.rows }}
+
+# Modified Enter sequences used by Pi/OMP, matching the WezTerm bindings.
+keybind = shift+enter=text:\x1b[13;2u
+keybind = alt+enter=text:\x1b[13;3u
+
+keybind = ctrl+shift+h=previous_tab
+keybind = ctrl+shift+l=next_tab
+{{- range $tab := untilStep 1 10 1 }}
+keybind = ctrl+shift+digit_{{ $tab }}=goto_tab:{{ $tab }}
+{{- end }}

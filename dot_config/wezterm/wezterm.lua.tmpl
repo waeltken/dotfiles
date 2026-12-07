@@ -52,19 +52,19 @@ table.insert(config.keys, {
 	action = act.ActivateTabRelative(1),
 })
 -- For example, changing the initial geometry for new windows:
-config.initial_cols = 120
-config.initial_rows = 34
+config.initial_cols = {{ .terminal.cols }}
+config.initial_rows = {{ .terminal.rows }}
 
 config.enable_scroll_bar = true
 config.scrollback_lines = 15000
 
--- or, changing the font size and color scheme.
-config.font_size = 15
+-- Font, size and color scheme come from .chezmoidata/terminal.toml (shared with Ghostty).
+config.font_size = {{ .terminal.font_size }}
 config.font = wezterm.font_with_fallback({
-	{ family = "CaskaydiaMono Nerd Font Mono" },
+	{ family = {{ .terminal.font_family | quote }} },
 	"Symbols Nerd Font Mono",
 })
-config.color_scheme = "Catppuccin Mocha"
+config.color_scheme = {{ .terminal.theme | quote }}
 
 -- apprearance
 

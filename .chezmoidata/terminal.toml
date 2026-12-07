@@ -1,0 +1,7 @@
+# Shared by dot_config/wezterm/wezterm.lua.tmpl and dot_config/ghostty/config.tmpl
+[terminal]
+font_family = "CaskaydiaMono Nerd Font Mono"
+font_size = 15
+theme = "Catppuccin Mocha"
+cols = 120
+rows = 34
