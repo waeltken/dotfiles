@@ -16,7 +16,8 @@
 
 # Disable specific steps - same options as the command line flag
 # scoop: hangs and its shims are blocked by Defender; containers/chezmoi/pip3 fail or are unused; wsl_update needs UAC
-disable = ["scoop", "containers", "chezmoi", "pip3", "wsl_update", "pi", "node"]
+# Windows uv downloads fail the TLS handshake with files.pythonhosted.org.
+disable = ["scoop", "containers", "chezmoi", "pip3", "wsl_update", "pi", "node", "uv"]
 
 # Ignore failures for these steps
 # ignore_failures = ["powershell"]
@@ -41,9 +42,6 @@ disable = ["scoop", "containers", "chezmoi", "pip3", "wsl_update", "pi", "node"]
 
 # Don't ask for confirmations (no default value)
 assume_yes = true
-
-# Do not ask to retry failed steps (default: false)
-no_retry = true
 
 # Run inside tmux (default: false)
 # run_in_tmux = true
@@ -188,10 +186,9 @@ no_retry = true
 # Enable WinGet upgrade
 # enable_winget = true
 
-# Elevate `winget upgrade --all` once instead of one UAC prompt per installer.
-# Needs gsudo, or Windows Sudo in inline mode (`sudo config --enable normal`);
-# "In a new window" mode makes Topgrade skip the step.
-winget_use_sudo = true
+# Let installers request elevation individually. Elevated WinGet cannot
+# replace user-scoped portable packages such as chezmoi.
+winget_use_sudo = false
 
 
 [npm]

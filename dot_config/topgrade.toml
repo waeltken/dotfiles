@@ -15,7 +15,8 @@
 # sudo_command = "sudo"
 
 # Disable specific steps - same options as the command line flag
-disable = ["system", "toolbx", "tmux", "sdkman", "pipx", "poetry", "pi", "node", "pnpm", "skills", "containers", "chezmoi"]
+# Run `sudo needrestart -r l` manually; the WSL step cannot prompt unattended.
+disable = ["system", "restarts", "toolbx", "tmux", "sdkman", "pipx", "poetry", "pi", "node", "pnpm", "skills", "containers", "chezmoi"]
 
 # Ignore failures for these steps
 # ignore_failures = ["powershell"]
@@ -41,8 +42,8 @@ disable = ["system", "toolbx", "tmux", "sdkman", "pipx", "poetry", "pi", "node",
 # Don't ask for confirmations (no default value)
 # assume_yes = true
 
-# Do not ask to retry failed steps (default: false)
-no_retry = true
+# Report failed steps without prompting for retries.
+ask_retry = false
 
 # Run inside tmux (default: false)
 # run_in_tmux = true
